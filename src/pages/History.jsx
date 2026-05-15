@@ -66,7 +66,7 @@ export default function History() {
                 <div key={detail.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <img 
-                        src={detail.Product?.image?.startsWith('http') ? detail.Product.image : `http://localhost:5001${detail.Product?.image}`} 
+                        src={detail.Product?.image?.startsWith('http') ? detail.Product.image : `${(import.meta.env.VITE_API_URL || 'http://localhost:5001').replace('/api', '')}${detail.Product?.image}`} 
                         className="w-12 h-12 object-cover rounded-lg" 
                     />
                     <div>

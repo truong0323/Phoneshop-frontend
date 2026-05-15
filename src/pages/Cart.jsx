@@ -100,7 +100,7 @@ export default function Cart() {
           <div className="flex flex-col gap-4">
             {cartItems.map(item => (
               <div key={item.id} className="flex gap-4 p-4 bg-white border border-slate-200 rounded-xl">
-                <img src={item.image?.startsWith('http') ? item.image : `http://localhost:5001${item.image}`} alt={item.name} className="w-20 h-20 object-contain rounded-lg border" />
+                <img src={item.image?.startsWith('http') ? item.image : `${(import.meta.env.VITE_API_URL || 'http://localhost:5001').replace('/api', '')}${item.image}`} alt={item.name} className="w-20 h-20 object-contain rounded-lg border" />
                 <div className="flex-1">
                   <h3 className="font-bold text-slate-800">{item.name}</h3>
                   <p className="text-blue-600 font-bold">{new Intl.NumberFormat('vi-VN').format(item.price)}đ</p>
