@@ -27,6 +27,15 @@ export default function History() {
     }
   }, [user]);
 
+  if (!user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
+        <Package size={64} className="text-foreground/20" />
+        <h2 className="text-2xl font-bold uppercase">Vui lòng đăng nhập để xem lịch sử</h2>
+      </div>
+    );
+  }
+
   if (loading) return <div className="p-20 text-center font-bold">Đang tải lịch sử...</div>;
 
   if (orders.length === 0) {
